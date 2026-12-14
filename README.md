@@ -6,6 +6,10 @@ memory for where your windows sit with each set of monitors.
 
 "In kilter" means in good working order. That is the whole idea.
 
+Kilter is one of a small set of free Mac productivity tools that [Lazar Igić](https://lazarigic.com)
+built for himself and shares as they are. The other one is
+[Lappet](https://github.com/lazarigic/lappet), a notch panel.
+
 ![A pile of four windows snaps into a grid, then into halves, then into two thirds and one third](docs/demo.gif)
 
 Kilter is free and open source (MIT). It is a small Swift package with no dependencies, it never
