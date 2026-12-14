@@ -6,6 +6,8 @@ memory for where your windows sit with each set of monitors.
 
 "In kilter" means in good working order. That is the whole idea.
 
+![A pile of four windows snaps into a grid, then into halves, then into two thirds and one third](docs/demo.gif)
+
 Kilter is free and open source (MIT). It is a small Swift package with no dependencies, it never
 connects to the network, and it is meant to be changed: the repository ships an [AGENTS.md](AGENTS.md)
 so that you can point your own coding agent at it and reshape the shortcuts, the layouts or the grid
@@ -24,6 +26,12 @@ to fit how you work.
   remembered separately, and windows go back to their places when those monitors are connected again.
 - **Works on any mix of displays,** including monitors rotated to portrait, where thirds become rows.
 - **Can be driven by other tools** through `kilter://` URLs.
+
+| The menu | Settings | Shortcuts |
+|---|---|---|
+| <img src="docs/menu.png" alt="The Kilter menu with every action and its shortcut" width="250"> | <img src="docs/settings-general.png" alt="General settings: gap, repeat behaviour, layout memory, launch at login" width="290"> | <img src="docs/settings-shortcuts.png" alt="Shortcut settings: one recorder per action" width="290"> |
+
+![Three windows arranged as a half and two quarters](docs/layout.png)
 
 ## Shortcuts
 
