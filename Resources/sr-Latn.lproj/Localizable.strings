@@ -1,0 +1,98 @@
+/* Serbian (Latin). The key is the English text used in the code. */
+
+/* Action groups (KilterCore/WindowAction.swift) */
+"Halves" = "Polovine";
+"Quarters" = "Četvrtine";
+"Thirds" = "Trećine";
+"Size" = "Veličina";
+"Displays" = "Ekrani";
+"Arrange" = "Raspoređivanje";
+
+/* Actions (KilterCore/WindowAction.swift) */
+"Left Half" = "Leva polovina";
+"Right Half" = "Desna polovina";
+"Top Half" = "Gornja polovina";
+"Bottom Half" = "Donja polovina";
+"Top Left" = "Gore levo";
+"Top Right" = "Gore desno";
+"Bottom Left" = "Dole levo";
+"Bottom Right" = "Dole desno";
+"First Third" = "Prva trećina";
+"Center Third" = "Srednja trećina";
+"Last Third" = "Poslednja trećina";
+"First Two Thirds" = "Prve dve trećine";
+"Last Two Thirds" = "Poslednje dve trećine";
+"Maximize" = "Maksimizuj";
+"Almost Maximize" = "Skoro ceo ekran";
+"Maximize Height" = "Maksimalna visina";
+"Center" = "Centriraj";
+"Restore Previous Size" = "Vrati prethodnu veličinu";
+"Move to Previous Display" = "Na prethodni ekran";
+"Move to Next Display" = "Na sledeći ekran";
+"Move to Display 1" = "Na ekran 1";
+"Move to Display 2" = "Na ekran 2";
+"Move to Display 3" = "Na ekran 3";
+"Arrange Windows on This Display" = "Rasporedi prozore na ovom ekranu";
+"Arrange Windows on All Displays" = "Rasporedi prozore na svim ekranima";
+
+/* Repeated press (KilterCore/WindowAction.swift) */
+"Cycles the width (½ → ⅔ → ⅓)" = "Menja širinu (½ → ⅔ → ⅓)";
+"Moves to the neighbouring display" = "Prelazi na susedni ekran";
+"Changes nothing" = "Ne menja ništa";
+
+/* Menu (StatusMenu.swift) */
+"Kilter needs the Accessibility permission" = "Kilter traži dozvolu za Pristupačnost";
+"Grant Accessibility Access…" = "Dozvoli pristup (Pristupačnost)…";
+"Displays (%d connected)" = "Ekrani (povezano: %d)";
+"Move the focused window to this display" = "Prebaci prozor u fokusu na ovaj ekran";
+"Show Display Numbers" = "Prikaži brojeve ekrana";
+"Layout for These Displays" = "Raspored za ove ekrane";
+"Settings…" = "Podešavanja…";
+"About Kilter" = "O aplikaciji Kilter";
+"Quit Kilter" = "Zatvori Kilter";
+"Saved %@ · %@" = "Zapamćeno %1$@ · %2$@";
+"Nothing saved yet" = "Još ništa nije zapamćeno";
+"Save Current Layout" = "Zapamti trenutni raspored";
+"Restore Saved Layout" = "Vrati zapamćeni raspored";
+"Save Layouts Automatically" = "Automatski pamti raspored";
+"Restore Layout When Displays Change" = "Vrati raspored kad se ekrani promene";
+"Saved: %@" = "Zapamćeno: %@";
+"No windows to save" = "Nema prozora za pamćenje";
+"Windows are already in place" = "Prozori su već na svojim mestima";
+"Restored: %@" = "Vraćeno: %@";
+"Arrange windows on every connected display from the keyboard.\nShortcuts: ⌃⌥ + arrows, U/I/J/K, D/F/G/E/T, ↩, C, ⌫\nDisplays: ⌃⌥⌘ + ←/→ or 1/2/3" = "Raspoređivanje prozora tastaturom na svim povezanim ekranima.\nPrečice: ⌃⌥ + strelice, U/I/J/K, D/F/G/E/T, ↩, C, ⌫\nEkrani: ⌃⌥⌘ + ←/→ ili 1/2/3";
+
+/* On-screen messages (App.swift, WindowManager.swift, LayoutMemory.swift) */
+"Kilter is ready. Try ⌃⌥←" = "Kilter je spreman. Probaj ⌃⌥←";
+"The window is in full screen" = "Prozor je preko celog ekrana";
+"Only one display is connected" = "Povezan je samo jedan ekran";
+"No windows to arrange" = "Nema prozora za raspoređivanje";
+"Restored the layout for %@ (%@)" = "Vraćen raspored za %1$@ (%2$@)";
+
+/* Settings (SettingsView.swift) */
+"Kilter Settings" = "Kilter: podešavanja";
+"General" = "Opšte";
+"Shortcuts" = "Prečice";
+"Accessibility access is granted. Kilter can move windows." = "Pristupačnost je dozvoljena. Kilter može da pomera prozore.";
+"Kilter does not have permission to move windows yet." = "Kilter još nema dozvolu da pomera prozore.";
+"Open System Settings → Privacy & Security → Accessibility and turn on Kilter." = "Otvori Sistemska podešavanja → Privatnost i bezbednost → Pristupačnost i uključi Kilter.";
+"Open Accessibility Settings" = "Otvori podešavanja Pristupačnosti";
+"Windows" = "Prozori";
+"Gap between windows" = "Razmak između prozora";
+"Pressing a half shortcut again" = "Ponovljeni pritisak polovine";
+"⌃⌥← again and again: half → two thirds → one third." = "⌃⌥← više puta: polovina → dve trećine → trećina.";
+"A window on the left half moves to the right half of the display on the left when you press ⌃⌥← again (the same goes for right, up and down)." = "Prozor na levoj polovini uz još jedan ⌃⌥← prelazi na desnu polovinu ekrana levo (isto važi za desno, gore i dole).";
+"Every press sets the half." = "Svaki pritisak postavlja polovinu.";
+"Multiple displays" = "Više ekrana";
+"Save the layout for each display setup automatically" = "Automatski pamti raspored za svaku konfiguraciju ekrana";
+"Restore the layout when a monitor is connected or disconnected" = "Vrati raspored kad se monitor poveže ili isključi";
+"At a desk with two monitors, for example, windows go back to where they were the last time those monitors were connected." = "Na primer, u kancelariji sa dva monitora prozori se vraćaju tamo gde su bili poslednji put kad su ti monitori bili povezani.";
+"Startup" = "Pokretanje";
+"Launch Kilter at login" = "Pokreni Kilter pri prijavi";
+"macOS asks you to confirm this in System Settings → General → Login Items." = "macOS traži potvrdu u Sistemska podešavanja → Opšte → Stavke pri prijavi.";
+"Another app or the system already uses this shortcut." = "Ovu prečicu već koristi neka druga aplikacija ili sistem.";
+"Click a shortcut and press the new combination. Esc cancels, ⌫ clears." = "Klikni na prečicu i pritisni novu kombinaciju. Esc otkazuje, ⌫ briše.";
+"Restore Defaults" = "Vrati podrazumevane";
+"Press shortcut…" = "Pritisni prečicu…";
+"None" = "Nema";
+"Remove shortcut" = "Ukloni prečicu";
