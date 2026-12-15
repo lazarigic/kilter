@@ -24,7 +24,8 @@ Package.swift                  two targets: KilterCore (library) and Kilter (exe
 build.sh                       builds the .app: compile, draw icon, copy Info.plist and *.lproj, codesign
 Resources/Info.plist           bundle id com.lazarigic.Kilter, LSUIElement (no Dock icon), kilter:// scheme
 Resources/<lang>.lproj/        translations (English is the key, see "Text and translations")
-tools/make-icon.swift          draws the app icon with AppKit, run by build.sh
+tools/make-icon.swift          draws the app icon with AppKit, run by build.sh. docs/icon.png is a
+                               512 px copy for the README: export it again when the icon changes
 
 Sources/KilterCore/            pure logic. No AppKit, no side effects, fully unit tested.
   Geometry.swift               Coordinates (Cocoa ↔ AX flip), Display, UnitRect, Layout:

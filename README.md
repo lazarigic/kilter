@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="128" height="128" alt="Kilter app icon">
+
 # Kilter
 
 A small menu bar app for macOS that puts your windows in order from the keyboard. Halves, quarters and
