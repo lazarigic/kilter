@@ -5,6 +5,8 @@
 #   ./build.sh --install  build, copy to /Applications and launch
 #
 # Set SIGN_IDENTITY to choose a signing certificate by name, or SIGN_IDENTITY=- to force ad-hoc signing.
+# Set ARCHS="arm64 x86_64" to build for both kinds of Mac; the default is the Mac you are on.
+# tools/release.sh uses both to make the files for a GitHub release.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -14,8 +16,11 @@ APP="$BUILD_DIR/$APP_NAME.app"
 ICON="$BUILD_DIR/AppIcon.icns"
 
 echo "▸ Compiling…"
-swift build -c release --product "$APP_NAME"
-BIN="$(swift build -c release --show-bin-path)/$APP_NAME"
+ARCH_FLAGS=()
+for arch in ${ARCHS:-}; do ARCH_FLAGS+=(--arch "$arch"); done
+# The ${a[@]+...} form keeps an empty array from being an error in the bash 3.2 that macOS ships.
+swift build -c release --product "$APP_NAME" ${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"}
+BIN="$(swift build -c release ${ARCH_FLAGS[@]+"${ARCH_FLAGS[@]}"} --show-bin-path)/$APP_NAME"
 
 mkdir -p "$BUILD_DIR"
 if [[ ! -f "$ICON" || tools/make-icon.swift -nt "$ICON" ]]; then
@@ -43,7 +48,10 @@ cp -R Resources/*.lproj "$APP/Contents/Resources/"
 IDENTITY="${SIGN_IDENTITY:-$(security find-identity -v -p codesigning 2>/dev/null \
     | grep -m1 -oE '"(Apple Development|Developer ID Application)[^"]*"' | tr -d '"' || true)}"
 if [[ -n "$IDENTITY" && "$IDENTITY" != "-" ]]; then
-    codesign --force --options runtime --sign "$IDENTITY" "$APP"
+    # A Developer ID signature needs Apple's timestamp to be notarized.
+    TIMESTAMP="--timestamp=none"
+    [[ "$IDENTITY" == "Developer ID Application"* ]] && TIMESTAMP="--timestamp"
+    codesign --force --options runtime "$TIMESTAMP" --sign "$IDENTITY" "$APP"
     echo "▸ Signed with a certificate from your keychain."
 else
     codesign --force --sign - "$APP"

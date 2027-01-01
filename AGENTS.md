@@ -12,6 +12,7 @@ swift test             # run the unit tests for the logic in KilterCore
 ./build.sh             # release build, assembled and signed as build/Kilter.app
 ./build.sh --run       # the same, then launch it from build/
 ./build.sh --install   # the same, then copy to /Applications and launch
+./tools/release.sh     # universal build, zipped with checksums in build/release/ (uploads nothing)
 ```
 
 Run `swift build && swift test` after every change. Both finish in seconds. Requirements: macOS 13+,
@@ -22,7 +23,10 @@ Swift 5.10+ (Xcode or the Command Line Tools).
 ```
 Package.swift                  two targets: KilterCore (library) and Kilter (executable), plus tests
 build.sh                       builds the .app: compile, draw icon, copy Info.plist and *.lproj, codesign
-Resources/Info.plist           bundle id com.lazarigic.Kilter, LSUIElement (no Dock icon), kilter:// scheme
+install.sh                     one-line installer for users: downloads the latest release, checks it, installs
+tools/release.sh               makes Kilter.zip, Kilter-<version>.zip and SHA256SUMS; signs and notarizes if
+                               the credentials are in the environment. Steps are in docs/building.md
+Resources/Info.plist           version, bundle id com.lazarigic.Kilter, LSUIElement (no Dock icon), kilter:// scheme
 Resources/<lang>.lproj/        translations (English is the key, see "Text and translations")
 tools/make-icon.swift          draws the app icon with AppKit, run by build.sh. docs/icon.png is a
                                512 px copy for the README: export it again when the icon changes
@@ -269,7 +273,8 @@ nothing to configure, but say so in the README if you publish a fork that talks 
 ### Rename the app
 
 The name appears in: `Package.swift` (package, targets), the folders `Sources/Kilter`,
-`Sources/KilterCore`, `Tests/KilterCoreTests`, the `import KilterCore` lines, `APP_NAME` in `build.sh`,
+`Sources/KilterCore`, `Tests/KilterCoreTests`, the `import KilterCore` lines, `APP_NAME` in `build.sh`
+and `tools/release.sh`, the names, bundle id, repository URL and `KILTER_*` variables in `install.sh`,
 `Resources/Info.plist` (name, executable, bundle identifier, URL scheme), `URLCommands.scheme`, the
 hot key signature in `HotKeys.swift`, interface text containing "Kilter" (and its translations), and the
 docs. A new bundle identifier means a fresh set of settings and a new Accessibility entry.
@@ -278,7 +283,9 @@ docs. A new bundle identifier means a fresh set of settings and a new Accessibil
 
 - Keep KilterCore free of AppKit and of global state. If it can be a pure function, it goes there with a test.
 - No third-party dependencies. The app builds with a bare toolchain and should keep doing so.
-- No network access. Kilter does not phone home, check for updates or collect anything.
+- No network access. Kilter does not phone home, check for updates or collect anything. (`install.sh`
+  downloads the release. The app itself never connects.)
+- The names `Kilter.zip` and `SHA256SUMS` are fixed: the README button and `install.sh` depend on them.
 - Never commit build output (`.build/`, `build/`), exported settings, or screenshots of a real desktop.
 - Interface text is in English in the code. Translations are optional and live only in `Resources/`.
 - When behaviour changes, update `README.md` (the shortcut table most of all) in the same change.
